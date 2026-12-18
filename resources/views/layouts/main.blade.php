@@ -20,14 +20,27 @@
             </a>
 
             <div class="nav-links">
-                <a href="{{ route('home') }}">Home</a>
-                <a href="{{ route('trips.index') }}">Trips</a>
-                <a href="{{ route('activities.index') }}">Activities</a>
-                <a href="{{ route('categories.index') }}">Categories</a>
 
-                <a class="btn btn-forest" href="{{ route('trips.create') }}">
-                    + New Trip
+                <a href="{{ route('home') }}"
+                   class="{{ request()->routeIs('home') ? 'active' : '' }}">
+                    Home
                 </a>
+
+                <a href="{{ route('trips.index') }}"
+                   class="{{ request()->routeIs('trips.*') ? 'active' : '' }}">
+                    Trips
+                </a>
+
+                <a href="{{ route('activities.index') }}"
+                   class="{{ request()->routeIs('activities.*') ? 'active' : '' }}">
+                    Activities
+                </a>
+
+                <a href="{{ route('categories.index') }}"
+                   class="{{ request()->routeIs('categories.*') ? 'active' : '' }}">
+                    Categories
+                </a>
+
             </div>
 
         </div>
@@ -40,7 +53,6 @@
     <footer class="site-footer">
         <div class="container">
             <strong>BeyondBorders</strong>
-            <p class="mb-0">Plan your next adventure.</p>
         </div>
     </footer>
 

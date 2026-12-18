@@ -6,9 +6,17 @@
 
 <div class="container page-section">
 
-    <a href="{{ route('trips.index') }}" class="text-link">
-        &larr; Back to Trips
-    </a>
+    <div class="d-flex justify-content-between align-items-center">
+
+        <a href="{{ route('trips.index') }}" class="text-link">
+            &larr; Back to Trips
+        </a>
+
+        <a href="{{ route('trips.edit', $trip->id) }}" class="btn btn-forest">
+            Edit Trip
+        </a>
+
+    </div>
 
     <section class="trip-banner mt-3">
 
