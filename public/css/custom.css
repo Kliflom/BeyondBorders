@@ -1,0 +1,396 @@
+/* Colours and general layout */
+
+:root {
+    --forest: #244b3b;
+    --dark-green: #19392d;
+    --cream: #f7f4ec;
+    --white: #ffffff;
+    --muted: #64746b;
+    --border: #dce4dc;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--dark-green);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3 {
+    color: var(--forest);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 1.6rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    color: var(--muted);
+}
+
+
+/* Navigation and footer */
+
+.site-navbar {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--dark-green);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: #63846e;
+}
+
+.brand:hover {
+    color: var(--dark-green);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.nav-links > a:not(.btn) {
+    color: var(--dark-green);
+    font-weight: 500;
+}
+
+.nav-links > a:not(.btn):hover {
+    color: #63846e;
+    text-decoration: none;
+}
+
+.site-footer {
+    background-color: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    color: var(--forest);
+}
+
+
+/* Buttons and links */
+
+.btn {
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+}
+
+.btn-forest {
+    background-color: var(--forest);
+    border-color: var(--forest);
+    color: var(--white);
+}
+
+.btn-forest:hover {
+    background-color: var(--dark-green);
+    border-color: var(--dark-green);
+    color: var(--white);
+}
+
+.btn-outline-forest {
+    border: 1px solid var(--forest);
+    color: var(--forest);
+}
+
+.btn-outline-forest:hover {
+    background-color: var(--forest);
+    color: var(--white);
+}
+
+.btn-cream {
+    background-color: var(--cream);
+    color: var(--dark-green);
+}
+
+.btn-cream:hover {
+    background-color: var(--white);
+    color: var(--dark-green);
+}
+
+.text-link {
+    color: var(--forest);
+    font-weight: 600;
+}
+
+.text-link:hover {
+    color: var(--dark-green);
+}
+
+
+/* Homepage */
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 55px;
+    border-radius: 20px;
+    background-color: var(--forest);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(12, 35, 29, 0.85),
+            rgba(12, 35, 29, 0.25)
+        ),
+        url("../images/travel-hero.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    color: var(--white);
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: var(--white);
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.hero .btn {
+    margin: 0 8px 8px 0;
+}
+
+
+/* Shared pages and cards */
+
+.page-section {
+    padding-top: 35px;
+    padding-bottom: 45px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-heading p {
+    margin-bottom: 0;
+}
+
+.travel-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(36, 75, 59, 0.05);
+    overflow-wrap: anywhere;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 45px 25px;
+}
+
+
+/* Trips */
+
+.destination {
+    color: #52725e;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.trip-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.trip-bottom h3 {
+    margin-bottom: 0;
+}
+
+.trip-banner {
+    padding: 40px;
+    border-radius: 16px;
+    background-color: var(--forest);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(12, 35, 29, 0.85),
+            rgba(12, 35, 29, 0.45)
+        ),
+        url("../images/travel-hero.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.trip-banner h1,
+.trip-banner p {
+    color: var(--white);
+}
+
+.budget-box {
+    background-color: var(--cream);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.budget-box h2 {
+    margin-bottom: 0;
+}
+
+
+/* Forms */
+
+.form-card {
+    padding: 30px;
+}
+
+.narrow-form {
+    max-width: 750px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--forest);
+}
+
+.form-control {
+    border: 1px solid #cbd6cc;
+    border-radius: 8px;
+    min-height: 45px;
+    color: var(--dark-green);
+}
+
+.form-control:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(36, 75, 59, 0.12);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.form-photo {
+    background: var(--forest)
+        url("../images/travel-form.jpg")
+        center / cover no-repeat;
+    border-radius: 16px;
+    height: 100%;
+    min-height: 380px;
+}
+
+
+/* Tables and categories */
+
+.table thead th {
+    background-color: #edf2eb;
+    border-top: none;
+    color: var(--forest);
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+    padding: 15px;
+}
+
+.category-card {
+    border-left: 4px solid #63846e;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 767px) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 30px 22px;
+        min-height: 380px;
+        background-image:
+            linear-gradient(
+                rgba(12, 35, 29, 0.7),
+                rgba(12, 35, 29, 0.7)
+            ),
+            url("../images/travel-hero.jpg");
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .page-section {
+        padding-top: 20px;
+    }
+
+    .travel-card,
+    .trip-banner {
+        padding: 20px;
+    }
+
+    .form-actions .btn {
+        flex: 1;
+    }
+
+}
