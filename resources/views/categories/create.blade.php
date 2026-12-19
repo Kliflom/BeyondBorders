@@ -21,34 +21,11 @@
 
     <div class="travel-card form-card narrow-form">
 
-        <form action="#" method="POST">
+        <form action="{{ route('categories.store') }}" method="POST">
 
             @csrf
 
-            <div class="form-group">
-
-                <label for="name">Category Name</label>
-
-                <input type="text"
-                       name="name"
-                       id="name"
-                       class="form-control"
-                       value="{{ old('name') }}"
-                       placeholder="e.g. Sightseeing"
-                       required>
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="description">Description</label>
-
-                <textarea name="description"
-                          id="description"
-                          rows="4"
-                          class="form-control">{{ old('description') }}</textarea>
-
-            </div>
+            @include('categories._form')
 
             <div class="form-actions">
 
@@ -56,7 +33,7 @@
                     Cancel
                 </a>
 
-                <button type="button" class="btn btn-forest">
+                <button type="submit" class="btn btn-forest">
                     Create Category
                 </button>
 

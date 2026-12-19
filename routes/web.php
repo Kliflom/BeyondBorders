@@ -14,10 +14,15 @@ Route::get('/trips/{id}', [TripController::class, 'show'])->name('trips.show');
 Route::post('/trips', [TripController::class, 'store'])->name('trips.store');
 Route::get('/trips/{id}/edit', [TripController::class, 'edit'])->name('trips.edit');
 Route::put('/trips/{id}', [TripController::class, 'update'])->name('trips.update');
+Route::delete('/trips/{id}', [TripController::class, 'destroy'])->name('trips.destroy');
 
 // Categories
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
+Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
+Route::get('/categories/{id}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
+Route::put('/categories/{id}', [CategoryController::class, 'update'])->name('categories.update'); 
+Route::delete('/categories/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');  
 
 // Activities
 Route::get('/activities', [ActivityController::class, 'index'])->name('activities.index');

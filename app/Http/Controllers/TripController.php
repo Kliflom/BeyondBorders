@@ -61,4 +61,13 @@ class TripController extends Controller
 
         return redirect()->route('trips.index')->with('message', 'Trip updated successfully!');
     }
+
+    public function destroy($id)
+    {
+        $trip = Trip::find($id);
+        $trip->delete();
+        return redirect()->route('trips.index')->with('message', 'Trip deleted successfully!');
+        
+
+    }
 }

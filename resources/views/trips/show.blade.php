@@ -6,17 +6,32 @@
 
 <div class="container page-section">
 
-    <div class="d-flex justify-content-between align-items-center">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
 
-        <a href="{{ route('trips.index') }}" class="text-link">
+        <a href="{{ route('trips.index') }}" class="text-link mb-2">
             &larr; Back to Trips
         </a>
 
-        <a href="{{ route('trips.edit', $trip->id) }}" class="btn btn-forest">
-            Edit Trip
-        </a>
+        <div class="d-flex flex-wrap">
+
+            <a href="{{ route('trips.edit', $trip->id) }}"
+               class="btn btn-forest mr-2 mb-2">
+                Edit Trip
+            </a>
+
+            <a href="{{ route('trips.destroy', $trip->id) }}"
+               class="btn btn-outline-danger btn-delete mb-2">
+                Delete Trip
+            </a>
+
+        </div>
 
     </div>
+
+    <form id="form-delete" method="POST" class="d-none">
+        @csrf
+        @method('DELETE')
+    </form>
 
     <section class="trip-banner mt-3">
 
