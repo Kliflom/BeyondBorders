@@ -19,6 +19,45 @@
 
     </div>
 
+    <form action="{{ route('activities.index') }}" method="GET" class="mb-4">
+
+        <div class="form-row align-items-end">
+
+            <div class="form-group col-md-4 mb-2">
+
+                <label for="category_id">Filter by Category</label>
+
+                <select name="category_id" id="category_id" class="form-control">
+
+                    @foreach($categories as $id => $name)
+
+                        <option value="{{ $id }}" {{ $category_id == $id ? 'selected' : '' }}>
+                            {{ $name }}
+                        </option>
+
+                    @endforeach
+
+                </select>
+
+            </div>
+
+            <div class="col-auto mb-2">
+
+                <button type="submit" class="btn btn-forest">
+                    Filter
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <form id="form-delete" method="POST" class="d-none">
+        @csrf
+        @method('DELETE')
+    </form>
+
     <div class="travel-card table-responsive">
 
         <table class="table mb-0">
@@ -30,6 +69,7 @@
                     <th>Category</th>
                     <th>Date</th>
                     <th>Estimated Cost</th>
+                    <th class="text-center">Actions</th>
                 </tr>
             </thead>
 
@@ -55,13 +95,31 @@
 
                         <td>&euro;{{ $activity->estimated_cost }}</td>
 
+                        <td>
+
+                            <div class="d-flex flex-wrap justify-content-center">
+
+                                <a href="{{ route('activities.edit', $activity->id) }}"
+                                   class="btn btn-outline-forest mx-1 my-1">
+                                    Edit Activity
+                                </a>
+
+                                <a href="{{ route('activities.destroy', $activity->id) }}"
+                                   class="btn btn-outline-danger btn-delete mx-1 my-1">
+                                    Delete Activity
+                                </a>
+
+                            </div>
+
+                        </td>
+
                     </tr>
 
                 @empty
 
                     <tr>
-                        <td colspan="5" class="text-center">
-                            No activities yet.
+                        <td colspan="6" class="text-center">
+                            {{ $category_id ? 'No activities found in this category.' : 'No activities yet.' }}
                         </td>
                     </tr>
 

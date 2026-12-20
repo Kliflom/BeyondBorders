@@ -12,6 +12,8 @@ class Activity extends Model
     'description', 
     'activity_date', 
     'estimated_cost', 
+    'trip_id',
+    'category_id',
     
     ];
 
