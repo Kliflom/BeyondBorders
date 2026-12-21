@@ -7,7 +7,6 @@
 <div class="container page-section">
 
     <div class="page-heading">
-
         <div>
             <h1>Activities</h1>
             <p>Organise your travel experiences.</p>
@@ -16,7 +15,6 @@
         <a href="{{ route('activities.create') }}" class="btn btn-forest">
             + New Activity
         </a>
-
     </div>
 
     <form action="{{ route('activities.index') }}" method="GET" class="mb-4">
@@ -30,23 +28,39 @@
                 <select name="category_id" id="category_id" class="form-control">
 
                     @foreach($categories as $id => $name)
-
                         <option value="{{ $id }}" {{ $category_id == $id ? 'selected' : '' }}>
                             {{ $name }}
                         </option>
-
                     @endforeach
 
                 </select>
 
             </div>
 
+            <div class="form-group col-md-3 mb-2">
+
+                <label for="sort">Sort by</label>
+
+                <select name="sort" id="sort" class="form-control">
+
+                    <option value="">Default order</option>
+
+                    <option value="date" {{ ($sort ?? request('sort')) == 'date' ? 'selected' : '' }}>
+                        Date
+                    </option>
+
+                    <option value="cost" {{ ($sort ?? request('sort')) == 'cost' ? 'selected' : '' }}>
+                        Cost
+                    </option>
+
+                </select>
+
+            </div>
+
             <div class="col-auto mb-2">
-
                 <button type="submit" class="btn btn-forest">
-                    Filter
+                    Apply
                 </button>
-
             </div>
 
         </div>
@@ -81,7 +95,6 @@
 
                         <td>
                             <strong>{{ $activity->name }}</strong>
-
                             <small class="d-block text-muted">
                                 {{ $activity->description }}
                             </small>

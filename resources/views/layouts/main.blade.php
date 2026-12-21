@@ -47,7 +47,33 @@
     </nav>
 
     <main>
+
+        @if(session('message') || session('error'))
+
+            <div class="container pt-4">
+
+                @if(session('message'))
+
+                    <div class="alert alert-success mb-0" role="status">
+                        {{ session('message') }}
+                    </div>
+
+                @endif
+
+                @if(session('error'))
+
+                    <div class="alert alert-danger mb-0" role="alert">
+                        {{ session('error') }}
+                    </div>
+
+                @endif
+
+            </div>
+
+        @endif
+
         @yield('content')
+
     </main>
 
     <footer class="site-footer">

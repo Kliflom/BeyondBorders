@@ -16,14 +16,21 @@ class ActivityController extends Controller
             ->prepend('All Categories', '');
 
         $category_id = $request->input('category_id');
+        $sort = $request->input('sort');
 
-        if ($category_id) {
-            $activities = Activity::where('category_id', $category_id)->get();
+        if ($sort == 'cost') {
+            $activities = Activity::orderBy('estimated_cost');
         } else {
-            $activities = Activity::all();
+            $activities = Activity::orderBy('activity_date');
         }
 
-        return view('activities.index', compact('activities', 'categories', 'category_id'));
+        if ($category_id) {
+            $activities->where('category_id', $category_id);
+        }
+
+        $activities = $activities->get();
+
+        return view('activities.index', compact('activities', 'categories', 'category_id', 'sort'));
     }
 
     public function create()
@@ -43,10 +50,10 @@ class ActivityController extends Controller
     {
         $request->validate([
             
-            'name' => 'required',
-            'description' => 'required',
-            'activity_date' => 'required',
-            'estimated_cost' => 'required',
+            'name' => 'required|string|max:255',
+            'description' => 'required|string|max:255',
+            'activity_date' => 'required|date',
+            'estimated_cost' => 'required|numeric|min:0|max:100000|decimal:0,2',
             'trip_id' => 'required|exists:trips,id',
             'category_id' => 'required|exists:categories,id',
         
@@ -75,12 +82,13 @@ class ActivityController extends Controller
     public function update($id, Request $request)
     {
         $request->validate([
-            'name' => 'required',
-            'description' => 'required',
-            'activity_date' => 'required',
-            'estimated_cost' => 'required',
+            'name' => 'required|string|max:255',
+            'description' => 'required|string|max:255',
+            'activity_date' => 'required|date',
+            'estimated_cost' => 'required|numeric|min:0|max:100000|decimal:0,2',
             'trip_id' => 'required|exists:trips,id',
             'category_id' => 'required|exists:categories,id',
+            
         ]);
 
 

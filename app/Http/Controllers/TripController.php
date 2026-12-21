@@ -28,11 +28,11 @@ class TripController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required',
-            'destination' => 'required',
-            'start_date' => 'required',
-            'end_date' => 'required',
-            'budget' => 'required',
+            'name' => 'required|string|max:255',
+            'destination' => 'required|string|max:255',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date',
+            'budget' => 'required|numeric|min:0|max:100000.00|decimal:0,2',
         ]);
 
         Trip::create($request->all());
@@ -45,15 +45,15 @@ class TripController extends Controller
         $trip = Trip::find($id);
         return view('trips.edit', compact('trip'));
     }
-
+    
     public function update($id, Request $request)
     {
         $request->validate([
-            'name' => 'required',
-            'destination' => 'required',
-            'start_date' => 'required',
-            'end_date' => 'required',
-            'budget' => 'required',
+            'name' => 'required|string|max:255',
+            'destination' => 'required|string|max:255',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date',
+            'budget' => 'required|numeric|min:0|max:100000.00|decimal:0,2',
         ]);
 
         $trip = Trip::find($id);

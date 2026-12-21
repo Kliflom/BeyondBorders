@@ -22,8 +22,8 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required',
-            'description' => 'required',
+            'name' => 'required|string|max:255',
+            'description' => 'required|string|max:255',
         ]);
 
 
@@ -42,8 +42,8 @@ class CategoryController extends Controller
     public function update($id, Request $request)
     {
         $request->validate([
-            'name' => 'required',
-            'description' => 'required',
+            'name' => 'required|string|max:255',
+            'description' => 'required|string|max:255',
         ]);
 
         $category = Category::find($id);
@@ -51,11 +51,21 @@ class CategoryController extends Controller
 
         return redirect()->route('categories.index')->with('message', 'Category updated successfully!');
     }
+
+
     public function destroy($id)
     {
         $category = Category::find($id);
+
+        if ($category->activities()->count() > 0) {
+            return redirect()->route('categories.index')->with('error', 'Cannot delete a category with activities!');
+
+        }
+
         $category->delete();
+
         return redirect()->route('categories.index')->with('message', 'Category deleted successfully!');
-        
+
+
     }
 }

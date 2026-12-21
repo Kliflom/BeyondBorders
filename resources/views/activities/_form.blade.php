@@ -8,6 +8,7 @@
            class="form-control"
            value="{{ old('name', $activity->name ?? '') }}"
            placeholder="e.g. Visit the Colosseum"
+           maxlength="255"
            required>
 
 </div>
@@ -20,6 +21,7 @@
               id="description"
               rows="3"
               class="form-control"
+              maxlength="255"
               required>{{ old('description', $activity->description ?? '') }}</textarea>
 
 </div>
@@ -93,6 +95,7 @@
                id="estimated_cost"
                value="{{ old('estimated_cost', $activity->estimated_cost ?? '') }}"
                min="0"
+               max="100000"
                step="0.01"
                placeholder="0.00"
                required>
