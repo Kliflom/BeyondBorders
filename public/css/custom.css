@@ -521,4 +521,14 @@ p {
         flex: 1;
     }
 
+    /* Budget progress bar */
+
+.budget-progress .bg-success {
+    background-color: var(--forest) !important;
+}
+
+.budget-progress .bg-warning {
+    background-color: #fd7e14 !important;
+}
+
 }

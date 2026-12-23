@@ -22,7 +22,33 @@ class TripController extends Controller
     public function show($id)
     {
         $trip = Trip::find($id);
-        return view('trips.show', compact('trip'));
+        $totalCost = $trip->activities()->sum('estimated_cost');
+        $remainingBudget = $trip->budget - $totalCost;
+
+        $percentage = 0;
+
+        if ($trip->budget > 0) {
+
+            $percentage = ($totalCost / $trip->budget) * 100;
+        }
+
+        $categoryTotals = [];
+
+        foreach ($trip->activities as $activity) {
+            $categoryId = $activity->category_id;
+
+            if (!isset($categoryTotals[$categoryId])) {
+                $categoryTotals[$categoryId] = [
+                    'name' => $activity->category->name,
+                    'total' => 0,
+                ];
+            }
+
+            $categoryTotals[$categoryId]['total'] += $activity->estimated_cost;
+        }
+
+        return view('trips.show', compact('trip', 'totalCost', 'remainingBudget', 'percentage', 'categoryTotals'));
+        
     }
 
     public function store(Request $request)
